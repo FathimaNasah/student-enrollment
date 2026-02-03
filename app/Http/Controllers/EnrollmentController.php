@@ -8,14 +8,12 @@ use App\Models\Course;
 
 class EnrollmentController extends Controller
 {
-    // List all enrollments
     public function index()
     {
         $students = Student::with('courses')->get();
         return view('enrollments.index', compact('students'));
     }
 
-    // Show form to enroll a student
     public function create()
     {
         $students = Student::all();
@@ -23,12 +21,12 @@ class EnrollmentController extends Controller
         return view('enrollments.create', compact('students','courses'));
     }
 
-    // Store a new enrollment
     public function store(Request $request)
     {
         $request->validate([
             'student_id'=>'required|exists:students,id',
-            'course_ids'=>'required|array|exists:courses,id',
+            'course_ids'=>'required|array',
+            'course_ids.*'=>'exists:courses,id',
             'enrolled_date'=>'required|date'
         ]);
 
@@ -40,7 +38,6 @@ class EnrollmentController extends Controller
         ->with('success','Student enrolled successfully.');
     }
 
-    // Show form to edit an enrollment
     public function edit($student_id, $course_id)
     {
         $student = Student::findOrFail($student_id);
@@ -48,7 +45,6 @@ class EnrollmentController extends Controller
         return view('enrollments.edit', compact('student', 'course'));
     }
 
-    // Update enrollment
     public function update(Request $request, $student_id, $course_id)
     {
         $request->validate([
@@ -64,7 +60,6 @@ class EnrollmentController extends Controller
         return redirect()->route('enrollments.index')->with('success', 'Enrollment updated successfully.');
     }
 
-     // Remove an enrollment
     public function destroy($student_id, $course_id)
     {
         $student = Student::find($student_id);

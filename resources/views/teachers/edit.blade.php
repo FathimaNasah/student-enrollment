@@ -4,8 +4,6 @@
 <div class="container">
     <h2>Edit Teacher</h2>
 
-    <a href="{{ route('teachers.index') }}" class="btn btn-secondary mb-3">Back to Teachers</a>
-
     @if ($errors->any())
         <div class="alert alert-danger">
             <ul>

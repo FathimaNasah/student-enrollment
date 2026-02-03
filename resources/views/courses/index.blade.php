@@ -3,7 +3,7 @@
 @section('content')
 <div class="container">
     <h2>Courses</h2>
-    <a href="{{ route('course-teacher.create') }}" class="btn btn-primary mb-3">Add Course</a>
+    <a href="{{ route('courses.create') }}" class="btn btn-primary mb-3">Add Course</a>
 
     @if(session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>

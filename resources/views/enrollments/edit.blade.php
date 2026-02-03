@@ -3,8 +3,17 @@
 @section('content')
 <div class="container">
     <h2>Edit Enrollment</h2>
-    <a href="{{ route('enrollments.index') }}" class="btn btn-secondary mb-3">Back</a>
 
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+    
     <form action="{{ route('enrollments.update', [$student->id, $course->id]) }}" method="POST">
         @csrf
         @method('PUT')
